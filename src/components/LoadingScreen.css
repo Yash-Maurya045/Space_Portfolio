@@ -1,0 +1,129 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-void);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Warp Lines ── */
+.warp-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.warp-line {
+  position: absolute;
+  left: -300px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: warp-line var(--dur, 0.6s) linear infinite;
+  transform-origin: left center;
+}
+
+@keyframes warp-line {
+  0%   { transform: translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateX(150vw); opacity: 0; }
+}
+
+/* ── Center Panel ── */
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 1;
+  text-align: center;
+}
+
+/* ── Ship ── */
+.loading-ship svg {
+  width: 70px;
+  height: 90px;
+  filter: drop-shadow(0 0 15px var(--cyan)) drop-shadow(0 0 30px var(--cyan-glow));
+}
+
+/* ── Brand ── */
+.loading-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.loading-brand {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.4em;
+  color: var(--cyan);
+  text-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow-soft);
+}
+.loading-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.6em;
+  color: var(--text-secondary);
+}
+
+/* ── Progress Bar ── */
+.loading-bar-wrap {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.loading-bar-track {
+  position: relative;
+  height: 2px;
+  background: rgba(0, 245, 255, 0.1);
+  border-radius: 2px;
+  overflow: visible;
+}
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  border-radius: 2px;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+.loading-bar-glow {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan-glow);
+}
+.loading-pct {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+  letter-spacing: 0.1em;
+}
+
+/* ── Status Text ── */
+.loading-status {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan-dim);
+  letter-spacing: 0.08em;
+}
+
+/* ── Corner Brackets ── */
+.loading-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+.loading-corner.top-left    { top: 20px; left: 20px; border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.loading-corner.top-right   { top: 20px; right: 20px; border-top: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }
+.loading-corner.bottom-left  { bottom: 20px; left: 20px; border-bottom: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.loading-corner.bottom-right { bottom: 20px; right: 20px; border-bottom: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }

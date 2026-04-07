@@ -1,0 +1,236 @@
+/* ============================================
+   SKILLS NEBULA PAGE
+   ============================================ */
+.skills-page {
+  background: var(--bg-void);
+  padding: calc(var(--nav-h) + 40px) 0 80px;
+  overflow: hidden;
+}
+
+.skills-bg-nebula {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse,
+    rgba(123,47,255,0.07) 0%,
+    rgba(0,245,255,0.04) 40%,
+    transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.skills-subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* ── Constellation Map ── */
+.constellation-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 40px;
+  aspect-ratio: 16/9;
+  z-index: 1;
+}
+
+.constellation-svg {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center,
+    rgba(5,18,40,0.8) 0%,
+    rgba(2,4,8,0.95) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-panel);
+}
+
+/* Tooltip */
+.const-tooltip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-panel);
+  border: 1px solid;
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.ct-name {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  min-width: 90px;
+}
+.ct-bar-track {
+  width: 120px;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ct-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+.ct-level {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  min-width: 32px;
+}
+
+/* ── Floating Tech Icons ── */
+.tech-float-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 auto 60px;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.tech-float-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  cursor: default;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tech-float-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--tc, var(--cyan)), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tech-float-icon:hover {
+  border-color: var(--tc, var(--cyan));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--tc, #00f5ff) 30%, transparent);
+  transform: translateY(-4px);
+}
+.tech-float-icon:hover::before { opacity: 0.08; }
+
+.tech-float-icon > span:first-child {
+  font-size: 1.6rem;
+  color: var(--tc, var(--cyan));
+  filter: drop-shadow(0 0 6px var(--tc, #00f5ff));
+  z-index: 1;
+}
+.tfi-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+/* ── Skill Cards Grid ── */
+.skill-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-cat-card {
+  padding: 24px;
+}
+
+.scc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+.scc-icon {
+  font-size: 1.1rem;
+}
+.scc-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.scc-header-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  opacity: 0.6;
+}
+
+.scc-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skill-row {}
+
+.skill-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.skill-name {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.skill-pct {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.skill-bar-track {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .skill-cards-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .skill-cards-grid { grid-template-columns: 1fr; }
+  .constellation-wrap { aspect-ratio: 4/3; }
+  .const-tooltip { display: none; }
+}

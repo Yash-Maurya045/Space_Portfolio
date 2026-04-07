@@ -1,0 +1,69 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor, 9999);
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Dot — snaps instantly */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  margin-left: -3px;
+  margin-top: -3px;
+  box-shadow: 0 0 8px var(--cyan), 0 0 16px var(--cyan-glow);
+  transition: opacity 0.2s ease;
+}
+
+/* Ring — lags behind */
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--cyan);
+  margin-left: -18px;
+  margin-top: -18px;
+  opacity: 0.6;
+  transition: width 0.25s ease, height 0.25s ease,
+              margin 0.25s ease, border-color 0.25s ease,
+              opacity 0.25s ease, background 0.25s ease;
+}
+
+/* Hover state */
+.cursor-ring.hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: var(--purple);
+  background: rgba(123, 47, 255, 0.08);
+  opacity: 0.85;
+}
+
+/* Click state */
+.cursor-dot.click {
+  transform: translate(var(--cx), var(--cy)) scale(2) !important;
+  background: var(--purple);
+}
+.cursor-ring.click {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  opacity: 1;
+  border-color: var(--purple);
+}
+
+/* Hidden when outside viewport */
+.cursor-dot.hidden,
+.cursor-ring.hidden {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
